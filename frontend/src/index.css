@@ -1,0 +1,119 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+:root {
+  --paper: #F2F3F7;
+  --surface: #FFFFFF;
+  --surface-2: #FAFAFB;
+  --ink: #12131A;
+  --ink-2: #565A68;
+  --ink-3: #8B8F9E;
+  --indigo: #2E3597;
+  --indigo-dim: #454C9E;
+  --indigo-tint: #EAEBF7;
+  --teal: #0F7A80;
+  --teal-tint: #E4F2F1;
+  --line: #DEE0E8;
+  --line-strong: #C7CAD6;
+  --radius-s: 10px;
+  --radius-m: 16px;
+  --radius-l: 26px;
+  --shadow-card: 0 20px 40px -24px rgba(18,19,26,.18), 0 2px 8px -2px rgba(18,19,26,.06);
+  --shadow-card-hover: 0 30px 60px -24px rgba(18,19,26,.24), 0 4px 12px -2px rgba(18,19,26,.08);
+  --ff-display: 'Space Grotesk', sans-serif;
+  --ff-body: 'Inter', sans-serif;
+  --ff-mono: 'JetBrains Mono', monospace;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--ff-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, .font-heading {
+  font-family: var(--ff-display);
+  letter-spacing: -.01em;
+  line-height: 1.08;
+}
+
+code, pre, .font-mono {
+  font-family: var(--ff-mono);
+}
+
+::selection {
+  background: var(--indigo);
+  color: #ffffff;
+}
+
+/* Background dot field texture */
+.dot-field {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(var(--line-strong) 1px, transparent 1px);
+  background-size: 26px 26px;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+/* Eyebrow styling */
+.eyebrow {
+  font-family: var(--ff-mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--indigo);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.eyebrow::before {
+  content: '';
+  width: 22px;
+  height: 1px;
+  background: var(--indigo);
+  display: inline-block;
+}
+
+/* 3D Visual Card Stack */
+.hero-visual {
+  position: relative;
+  height: 460px;
+  perspective: 1400px;
+}
+.stack {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.15s ease-out;
+}
+.stack-card {
+  position: absolute;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  box-shadow: var(--shadow-card);
+  transform-style: preserve-3d;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--paper);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--indigo);
+}
