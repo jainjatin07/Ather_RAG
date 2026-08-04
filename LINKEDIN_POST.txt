@@ -1,0 +1,43 @@
+🚀 Excited to share my latest project: Production Hybrid RAG & LangGraph AI Assistant! 🤖💡
+
+As Large Language Models evolve, retrieving accurate, document-grounded, and hallucination-free answers from custom knowledge bases remains a core engineering challenge. To solve this, I designed and built an enterprise-grade Production Hybrid Retrieval-Augmented Generation (RAG) System powered by LangGraph, FAISS, BM25, and Cross-Encoder Reranking, wrapped in an ultra-modern React + TypeScript 3D web interface!
+
+🌐 Live Portfolio: https://portfoliojatinjain.netlify.app/
+💻 GitHub Repository: https://github.com/jainjatin07/Ather_RAG
+
+---
+
+🔥 Key Engineering & Architectural Highlights:
+
+1️⃣ Hybrid Retrieval (FAISS + BM25):
+Combines dense semantic vector search (Mistral 1024D embeddings via FAISS) with sparse lexical search (BM25) to capture both deep contextual meaning and exact keyword/technical term matches.
+
+2️⃣ Reciprocal Rank Fusion (RRF) & Cross-Encoder Reranking:
+Candidate results from dense and sparse retrievers are merged using RRF scoring and re-ranked using a Cross-Encoder model (`ms-marco-MiniLM-L-6-v2`) to deliver top-k precision.
+
+3️⃣ Stateful LangGraph Agent Workflow:
+- Guardrail Node: Blocks prompt injections and malicious inputs.
+- Query Rewriter Node: Transforms follow-up questions into standalone search queries.
+- Relevance Check Node: Evaluates chunk relevance before passing context to LLMs.
+- Human-in-the-Loop Interrupts: Prompts user approval before falling back to General Knowledge when documents lack answers.
+
+4️⃣ Incremental Indexing & Selective Index Purging:
+- Incremental Add: Uploading new documents embeds *only* new chunks without re-indexing existing files.
+- Selective Purge: Deleting a document removes *only* its vectors from FAISS and chunks from BM25, keeping all other document indexes intact.
+
+5️⃣ Interactive 3D Frontend Interface:
+Built with React 18, TypeScript, Vite, TailwindCSS, and Framer Motion. Features a dynamic 3D Tag Card visualizer, real-time source citation chips (document name + page numbers), clickable hyperlinks, and a clean document-grounded response flow.
+
+---
+
+🛠️ Tech Stack:
+- Backend: Python 3.10, FastAPI, LangGraph, LangChain, FAISS, BM25, Mistral Embeddings, Codestral / Gemini / Groq LLMs.
+- Frontend: React 18, TypeScript, Vite, TailwindCSS, Framer Motion, Lucide Icons.
+- DevOps: Docker, Vercel, Render.
+
+Special thanks to everyone exploring my work! Feel free to check out the GitHub repo, test the live interface, or connect with me!
+
+📩 Contact: jainjatin386@gmail.com
+🌐 Portfolio: https://portfoliojatinjain.netlify.app/
+
+#ArtificialIntelligence #MachineLearning #RAG #LangChain #LangGraph #FastAPI #ReactJS #TypeScript #Python #GenerativeAI #FullStackDevelopment #AIEngineering #SoftwareEngineering
